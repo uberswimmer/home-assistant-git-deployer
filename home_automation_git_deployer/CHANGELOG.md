@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3 - 2026-12-26
+
+- Manage the exact path `custom_templates/iaq_filtration_policy.jinja` for deployment, drift detection and rollback. Install this release before deploying the updated IAQ package.
+
 ## 1.4.2 - 2026-11-20
 
 - Deploy the shared school-calendar template with the two school wake packages and track it for drift and rollback.

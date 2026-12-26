@@ -161,3 +161,12 @@ Install the published app version 1.4.2 or later and confirm the running version
 in the startup log before deploying `custom_templates/school_calendar.jinja`.
 Deploy it with both school wake packages, check configuration, then restart Core
 to load the macro and automations together. Drift and rollback include the new path.
+
+## IAQ filtration policy (1.4.3)
+
+Install the published 1.4.3 app or later and verify the running version in
+the startup log. Deploy `custom_templates/iaq_filtration_policy.jinja` with
+the IAQ control package and Printing dashboard. After configuration validation
+passes, restart Core to load the template and its consumers together. An older
+app blocks this path. Upgrade the app and let it retry the pending commit.
+Drift detection and rollback cover this exact file.

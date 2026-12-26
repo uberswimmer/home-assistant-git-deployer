@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 # =============================================================================
-# HOME AUTOMATION GIT DEPLOYER 1.4.2
+# HOME AUTOMATION GIT DEPLOYER 1.4.3
 # =============================================================================
 # Version history:
+# 1.4.3 - 2026-12-26 - Manage the first-floor IAQ filtration template.
 # 1.4.2 - 2026-11-20 - Manage the shared school-calendar template alongside its consumers.
 # 1.4.1 - 2026-11-18 - Manage the Navien Home policy template.
 # 1.4.0 - 2026-10-06 - Manage four DROP observation integration files with exact-SHA approval.
@@ -28,7 +29,7 @@ from typing import Any
 
 import requests
 
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 FETCH_FAILURE_ALERT_SECONDS = 30 * 60
 NOTIFICATION_RETRY_SECONDS = 15 * 60
 NOTIFICATION_FALLBACK_ID = "git_deployer_notification_delivery_failed"
@@ -54,6 +55,7 @@ ROOT_ALLOWED = {
     "security_dashboard.yaml",
 }
 POLICY_TEMPLATES = {
+    "custom_templates/iaq_filtration_policy.jinja",
     "custom_templates/navien_home_policy.jinja",
     "custom_templates/school_calendar.jinja",
 }

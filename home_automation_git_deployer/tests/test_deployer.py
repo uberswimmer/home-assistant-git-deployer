@@ -2,6 +2,7 @@
 # HOME AUTOMATION GIT DEPLOYER REGRESSION TESTS
 # =============================================================================
 # Version history:
+# 1.4.3 - 2026-12-26 - Check the exact IAQ template path, drift inventory and restart requirement.
 # 1.4.2 - 2026-11-20 - Cover exact school and Navien template deployment paths.
 # 1.4.0 - 2026-10-06 - Cover exact DROP integration paths, drift tracking and sensitive approvals.
 # 1.3.0 - 2026-09-07 - Covered exact AGENTS.md metadata classification and retry of a blocked mixed configuration commit after an app upgrade.
@@ -81,7 +82,8 @@ class GitDeployerTests(unittest.TestCase):
         deployer.set_state(state)
 
     def test_custom_templates_are_managed_by_exact_path(self):
-        for policy in ("custom_templates/navien_home_policy.jinja",
+        for policy in ("custom_templates/iaq_filtration_policy.jinja",
+                       "custom_templates/navien_home_policy.jinja",
                        "custom_templates/school_calendar.jinja"):
             with self.subTest(policy=policy):
                 self.assertEqual(deployer.classify_path(policy), "allowed")
